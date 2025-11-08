@@ -20,21 +20,11 @@ function AppRoutes() {
           ))}
         </Route>
 
-        <Route path="/" element={<AuthRoute />}>
-          <Route element={<BaseLayout />}>
-            {authenticationRoutePaths.map((route) => (
-              <Route key={route.path} path={route.path} element={route.element} />
-            ))}
-          </Route>
-        </Route>
-
-        {/* Protected Route */}
-        <Route path="/" element={<ProtectedRoute />}>
-          <Route element={<AppLayout />}>
-            {protectedRoutePaths.map((route) => (
-              <Route key={route.path} path={route.path} element={route.element} />
-            ))}
-          </Route>
+        {/* Direct access to workspace routes */}
+        <Route element={<AppLayout />}>
+          {protectedRoutePaths.map((route) => (
+            <Route key={route.path} path={route.path} element={route.element} />
+          ))}
         </Route>
         {/* Catch-all for undefined routes */}
         <Route path="*" element={<NotFound />} />

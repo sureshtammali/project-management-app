@@ -9,30 +9,30 @@ const appConfig = () => ({
   PORT: getEnv('PORT', '5000'),
   // Get the BASE_PATH environment variable, default to '/api' if not set
   BASE_PATH: getEnv('BASE_PATH', '/api'),
-  // Get the MONGO_URI environment variable, default to an empty string if not set
-  MONGO_URI: getEnv('MONGO_URI', ''),
+  // Get the MONGO_URI environment variable, default to local MongoDB if not set
+  MONGO_URI: getEnv('MONGO_URI', 'mongodb://localhost:27017/project_management'),
 
-  // Get the SESSION_SECRET environment variable
-  JWT_SECRET: getEnv('JWT_SECRET'),
+  // Get the JWT_SECRET environment variable
+  JWT_SECRET: getEnv('JWT_SECRET', 'default_jwt_secret_change_in_production'),
   // Get the JWT_EXPIRES_IN environment variable
   JWT_EXPIRES_IN: getEnv('JWT_EXPIRES_IN', '1d'),
 
   // Get the SESSION_SECRET environment variable
-  SESSION_SECRET: getEnv('SESSION_SECRET'),
+  SESSION_SECRET: getEnv('SESSION_SECRET', 'default_session_secret_change_in_production'),
   // Get the SESSION_EXPIRES_IN environment variable
-  SESSION_EXPIRES_IN: getEnv('SESSION_EXPIRES_IN'),
+  SESSION_EXPIRES_IN: getEnv('SESSION_EXPIRES_IN', '1d'),
 
   // Get the GOOGLE_CLIENT_ID environment variable
-  GOOGLE_CLIENT_ID: getEnv('GOOGLE_CLIENT_ID'),
+  GOOGLE_CLIENT_ID: getEnv('GOOGLE_CLIENT_ID', ''),
   // Get the GOOGLE_CLIENT_SECRET environment variable
-  GOOGLE_CLIENT_SECRET: getEnv('GOOGLE_CLIENT_SECRET'),
+  GOOGLE_CLIENT_SECRET: getEnv('GOOGLE_CLIENT_SECRET', ''),
   // Get the GOOGLE_CALLBACK_URL environment variable
-  GOOGLE_CALLBACK_URL: getEnv('GOOGLE_CALLBACK_URL'),
+  GOOGLE_CALLBACK_URL: getEnv('GOOGLE_CALLBACK_URL', 'http://localhost:8000/api/auth/google/callback'),
 
   // Get the FRONTEND_ORIGIN environment variable, default to 'localhost' if not set
   FRONTEND_ORIGIN: getEnv('FRONTEND_ORIGIN', 'localhost'),
   // Get the FRONTEND_GOOGLE_CALLBACK_URL environment variable
-  FRONTEND_GOOGLE_CALLBACK_URL: getEnv('FRONTEND_GOOGLE_CALLBACK_URL'),
+  FRONTEND_GOOGLE_CALLBACK_URL: getEnv('FRONTEND_GOOGLE_CALLBACK_URL', 'http://localhost:3000/google/callback'),
 });
 
 // Export the configuration object by calling the appConfig function

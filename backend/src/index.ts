@@ -75,19 +75,9 @@ app.use(
 );
 
 // Define a test route for the root path
-app.get(
-  '/',
-  asyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-    res.send('working...');
-    // Throw a custom bad request error
-    throw new BadRequestException(
-      'This is a bad request',
-      ErrorCodeEnum.AUTH_INVALID_TOKEN
-    );
-    // Send a success response (this line is unreachable due to the error above)
-    return res.status(HTTPSTATUS.OK).json({ message: 'Backend Running' });
-  })
-);
+app.get('/', (req: Request, res: Response) => {
+  res.status(HTTPSTATUS.OK).json({ message: 'Backend Running', status: 'OK' });
+});
 
 //passport session
 // Mount authentication routes at /auth
@@ -103,19 +93,12 @@ app.get(
 // // Mount task-related routes at /task, protected by authentication middleware
 // app.use(`${BASE_PATH}/task`, isAuthenticated, taskRoutes);
 
-//JWT session
-// Mount authentication routes at /auth
-app.use(`${BASE_PATH}/auth`, authRoutes);
-// Mount user-related routes at /user, protected by authentication middleware
-app.use(`${BASE_PATH}/user`, passportAuthenticationJWT, userRoutes);
-// Mount workspace-related routes at /workspace, protected by authentication middleware
-app.use(`${BASE_PATH}/workspace`, passportAuthenticationJWT, workspaceRoutes);
-// Mount member-related routes at /member, protected by authentication middleware
-app.use(`${BASE_PATH}/member`, passportAuthenticationJWT, memberRoutes);
-// Mount project-related routes at /project, protected by authentication middleware
-app.use(`${BASE_PATH}/project`, passportAuthenticationJWT, projectRoutes);
-// Mount task-related routes at /task, protected by authentication middleware
-app.use(`${BASE_PATH}/task`, passportAuthenticationJWT, taskRoutes);
+// Mount routes without authentication
+app.use(`${BASE_PATH}/user`, userRoutes);
+app.use(`${BASE_PATH}/workspace`, workspaceRoutes);
+app.use(`${BASE_PATH}/member`, memberRoutes);
+app.use(`${BASE_PATH}/project`, projectRoutes);
+app.use(`${BASE_PATH}/task`, taskRoutes);
 
 // Use the custom error handler middleware for handling errors
 app.use(errorHandler);
@@ -123,6 +106,11 @@ app.use(errorHandler);
 // Start the server and connect to the database
 app.listen(config.PORT, async () => {
   console.log(`Server listening on port ${config.PORT} in ${config.NODE_ENV} mode`);
-  await connectDatabase(); // Connect to the database
+  try {
+    await connectDatabase(); // Connect to the database
+    console.log('Database connected successfully');
+  } catch (error) {
+    console.error('Database connection failed:', error);
+  }
 });
 
