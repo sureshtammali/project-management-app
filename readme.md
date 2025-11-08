@@ -1,100 +1,115 @@
-# 🐒 Monkey - Project Management SaaS
+# 📋 Project Management Application
 
-Monkey is a powerful, scalable multi-tenancy project management platform built for modern teams and real-world B2B collaboration. With rich features like task management, project tracking, role-based access control, and data analytics, Monkey enables organizations to streamline productivity, enhance collaboration, and manage projects efficiently across multiple workspaces.
-
----
-
-## 🚀 Demo
-
-> Live Link [Monkey - Project management](https://prajapatiroshan.github.io/project-management)
+A modern, full-stack project management platform built with React, Node.js, and MongoDB. Streamline your team's productivity with intuitive task management, project tracking, and workspace collaboration.
 
 ---
 
-## 📌 Project Highlights
+## 🚀 Quick Start
 
-- 🔐 Google & Email Authentication
-- 🏢 Multi-Workspace Support
-- 📊 Project & Epic Management
-- ✅ Task Tracking with Filters & Search
-- 👥 Member Roles & Access Control (Owner, Admin, Member)
-- 📈 Workspace & Project Analytics
-- ✉️ Workspace Invite System
-- 🌐 Full-stack MERN architecture with TypeScript
-- 💾 Mongoose Transactions & Data Integrity
-- 🌱 Seed Test Data for Development
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/sureshtammali/project-management-app.git
+   cd project-management-app
+   ```
+
+2. **Run the application**
+   ```bash
+   # Easy way
+   start-dev.bat
+   
+   # Or manually
+   cd backend && npm install && npm run dev
+   cd frontend && npm install && npm run dev
+   ```
+
+3. **Access the application**
+   - Frontend: http://localhost:5173
+   - Backend: http://localhost:8000
 
 ---
 
-## 🔧 Technologies Used
+## ✨ Features
 
-### 🖥️ Frontend
+- 🏢 **Multi-Workspace Support** - Organize projects across different workspaces
+- 📊 **Project Management** - Create and track multiple projects
+- ✅ **Task Management** - CRUD operations with filters and search
+- 👥 **Team Collaboration** - Member roles and access control
+- 📈 **Analytics Dashboard** - Project and task statistics
+- 🎨 **Modern UI** - Built with React and TailwindCSS
+- 🔒 **Secure Backend** - Node.js with MongoDB
+- 🚀 **Easy Setup** - One-click development environment
 
-- React.js (with TypeScript)
-- TailwindCSS & Shadcn UI
-- React Query
-- React Hook Form + Zod
-- Vite.js
+---
 
-### 🖥️ Backend
+## 🛠️ Tech Stack
 
+**Frontend:**
+- React 18 + TypeScript
+- Vite for fast development
+- TailwindCSS + Shadcn UI
+- React Query for state management
+- React Hook Form + Zod validation
+
+**Backend:**
 - Node.js + Express.js
 - MongoDB + Mongoose
 - TypeScript
-- Google OAuth 2.0
-- Cookie-based Sessions
-- JWT (jsonwebtoken)
+- JWT authentication
+- RESTful API design
 
 ---
 
-## 💡 Key Features
+## 📁 Project Structure
 
-| Feature              | Description                                          |
-| -------------------- | ---------------------------------------------------- |
-| Authentication       | Google OAuth, Email & Password                       |
-| Workspace Management | Create, edit, invite members, assign roles           |
-| Project Management   | Create and track multiple projects per workspace     |
-| Task Management      | CRUD operations, filters, due dates, priorities      |
-| Analytics            | Overview of project and task stats                   |
-| Role-Based Access    | Owner, Admin, Member roles with defined permissions  |
-| Smart Filters        | Filter tasks by status, assignee, priority, due date |
-| Pagination           | Paginated data for optimized performance             |
-| Invite System        | Share invite code to onboard new members             |
-
----
-
-## 🧠 Challenges Faced
-
-- Implementing multi-tenancy architecture with scoped access
-- Handling role-based permissions in nested resources
-- Managing real-time validation with React Hook Form & Zod
-- Structuring scalable backend APIs with transactions
-- Smooth integration of Google OAuth in MERN environment
+```
+project-management-app/
+├── backend/          # Node.js API server
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── config/
+│   └── package.json
+├── frontend/         # React application
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   └── lib/
+│   └── package.json
+└── start-dev.bat     # Development startup script
+```
 
 ---
 
-## 🌍 Use Cases & Scope
+## 🔧 Configuration
 
-Monkey is designed to support:
+1. **Backend Environment** (`.env` file is pre-configured)
+   - MongoDB: Uses local MongoDB by default
+   - Port: 8000
+   - CORS: Configured for frontend
 
-- B2B SaaS startups
-- Agile product teams
-- Remote and hybrid teams
-- Task & project tracking platforms
-- Multi-client agency projects
+2. **Database Setup**
+   - Local MongoDB (recommended for development)
+   - Or update `MONGO_URI` in `.env` for cloud database
 
-The system is extensible and can scale from small team use to enterprise-level operations.
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 👨‍💻 Author
+
+**Suresh Tammali**
+- GitHub: [@sureshtammali](https://github.com/sureshtammali)
 
 ---
 
-## 🔗 API Reference
-
-All backend routes are listed in the main project documentation or docs/api.md (if added). Refer to it for complete endpoint documentation grouped by auth, workspace, project, and task management.
-
----
-
-## 📞 Contact
-
-Author: Roshan prajapati
-
-LinkedIn: [roshan_prajapati](https://www.linkedin.com/in/roshanprajapati/)
+⭐ **Star this repository if you found it helpful!**
 
